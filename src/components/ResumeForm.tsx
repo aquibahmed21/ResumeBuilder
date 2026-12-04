@@ -699,21 +699,23 @@ const ResumeForm: React.FC = () => {
     <div className="app-shell">
       <header className="app-header">
         <div className="brand">
-          <span className="brand-mark" aria-hidden="true">📄</span>
+          <span className="brand-mark" aria-hidden="true"><Icon name="file" size={18} /></span>
           <div>
             <h1>Resume Builder</h1>
-            <p>Fill in your details, tailor them to a job, and export a polished resume.</p>
+            <p>Fill in your details, tailor them to a job, and export.</p>
           </div>
         </div>
+        <div className="header-actions">
         <button
           type="button"
-          className="theme-toggle"
+          className="icon-btn"
           onClick={() => setTheme(t => (t === 'dark' ? 'light' : 'dark'))}
           aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
           title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
         >
-          {theme === 'dark' ? '☀️' : '🌙'}
+          <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={17} />
         </button>
+        </div>
       </header>
 
       <div className="view-switch" role="tablist" aria-label="Editor view">
@@ -724,7 +726,7 @@ const ResumeForm: React.FC = () => {
           className={`view-switch-btn${mobileView === 'edit' ? ' is-active' : ''}`}
           onClick={() => setMobileView('edit')}
         >
-          ✏️ Edit
+          <Icon name="edit" size={15} /> Edit
         </button>
         <button
           type="button"
@@ -733,7 +735,7 @@ const ResumeForm: React.FC = () => {
           className={`view-switch-btn${mobileView === 'preview' ? ' is-active' : ''}`}
           onClick={() => setMobileView('preview')}
         >
-          👁️ Preview
+          <Icon name="eye" size={15} /> Preview
         </button>
       </div>
 
@@ -741,14 +743,14 @@ const ResumeForm: React.FC = () => {
         <div className={`panel panel-edit${mobileView === 'edit' ? ' is-active' : ''}`}>
           <form onSubmit={handleSubmit} className="resume-form">
             {/* Import / Export / Local Cache */}
-            <Section title="Your Resume Data" icon="💾" defaultOpen>
+            <Section title="Your Resume Data" icon="database">
               <p className="section-hint">
                 Save your details as a JSON file, reload them later, or check what's currently saved
                 in this browser.
               </p>
               <div className="btn-row">
                 <button type="button" className="btn btn-secondary" onClick={() => fileInputRef.current?.click()}>
-                  ⬆️ Import JSON File
+                  <Icon name="upload" /> Import JSON
                 </button>
                 <input
                   ref={fileInputRef}
@@ -758,10 +760,10 @@ const ResumeForm: React.FC = () => {
                   hidden
                 />
                 <button type="button" className="btn btn-secondary" onClick={handleExportJson}>
-                  ⬇️ Export JSON File
+                  <Icon name="download" /> Export JSON
                 </button>
                 <button type="button" className="btn btn-secondary" onClick={handleCopyJson}>
-                  📋 Copy as JSON
+                  <Icon name="copy" /> Copy JSON
                 </button>
               </div>
 
@@ -776,7 +778,7 @@ const ResumeForm: React.FC = () => {
               </div>
               <div className="btn-row">
                 <button type="button" className="btn btn-outline" onClick={handleApplyPastedJson}>
-                  ✅ Apply Pasted JSON
+                  <Icon name="check" /> Apply Pasted JSON
                 </button>
               </div>
 
@@ -792,14 +794,14 @@ const ResumeForm: React.FC = () => {
                     placeholder='e.g. "Google SWE Application" (optional)'
                   />
                   <button type="button" className="btn btn-primary" onClick={handleSaveVersion}>
-                    💾 Save as New Version
+                    <Icon name="save" /> Save Version
                   </button>
                 </div>
               </div>
 
               <div className="btn-row">
                 <button type="button" className="btn btn-secondary" onClick={handleToggleVersions}>
-                  {showVersions ? '🙈 Hide Saved Versions' : `📚 Saved Versions${versions.length ? ` (${versions.length})` : ''}`}
+                  <Icon name="layers" /> {showVersions ? 'Hide Saved Versions' : `Saved Versions${versions.length ? ` (${versions.length})` : ''}`}
                 </button>
               </div>
               {showVersions && (
@@ -817,7 +819,7 @@ const ResumeForm: React.FC = () => {
                         </div>
                         <div className="version-actions">
                           <button type="button" className="btn btn-outline btn-sm" onClick={() => handleLoadVersion(v)}>
-                            👁️ Load &amp; Preview
+                            Load &amp; Preview
                           </button>
                           <button
                             type="button"
@@ -826,7 +828,7 @@ const ResumeForm: React.FC = () => {
                             aria-label={`Delete version "${v.title}"`}
                             title="Delete"
                           >
-                            ✕
+                            <Icon name="x" size={12} />
                           </button>
                         </div>
                       </div>
@@ -837,7 +839,7 @@ const ResumeForm: React.FC = () => {
             </Section>
 
             {/* Contact Information */}
-            <Section title="Contact Information" icon="🧑" defaultOpen>
+            <Section title="Contact Information" icon="user" defaultOpen>
               <div className="contact-section-group">
                 {[
                   { label: 'Name', value: contact.name, key: 'name', type: 'text', required: true, placeholder: 'John Doe' },
@@ -863,7 +865,7 @@ const ResumeForm: React.FC = () => {
             </Section>
 
             {/* Summary */}
-            <Section title="Summary" icon="📝" defaultOpen>
+            <Section title="Summary" icon="file" defaultOpen>
               <div className="form-group">
                 <textarea
                   value={summary}
@@ -876,7 +878,7 @@ const ResumeForm: React.FC = () => {
             </Section>
 
             {/* Job Description Matching */}
-            <Section title="Target Job Description" icon="🎯" defaultOpen>
+            <Section title="Target Job Description" icon="target">
               <p className="section-hint">
                 Paste a job posting or key required skills. Matching skills and keywords already in your
                 resume are visibly highlighted in the preview, with a match score — so you can see the fit
@@ -899,7 +901,7 @@ const ResumeForm: React.FC = () => {
                       aria-label="Clear job description"
                       title="Clear"
                     >
-                      ✕
+                      <Icon name="x" size={12} />
                     </button>
                   )}
                 </div>
@@ -907,10 +909,10 @@ const ResumeForm: React.FC = () => {
 
               <div className="jd-actions">
                 <button type="button" className="btn btn-outline" onClick={handleCheckMatch}>
-                  🔍 Compare to Resume
+                  <Icon name="search" /> Compare to Resume
                 </button>
                 <button type="button" className="btn btn-outline" onClick={handleGenerateAiPrompt}>
-                  🧠 Get AI Enhancement Prompt
+                  <Icon name="sparkle" /> AI Enhancement Prompt
                 </button>
               </div>
 
@@ -934,7 +936,7 @@ const ResumeForm: React.FC = () => {
                         }
                       }}
                     >
-                      📋 Copy Prompt
+                      <Icon name="copy" /> Copy Prompt
                     </button>
                   </div>
                 </div>
@@ -948,7 +950,7 @@ const ResumeForm: React.FC = () => {
                   </div>
                   {jobMatch.matched.length > 0 && (
                     <div className="jd-chip-group">
-                      <p className="jd-chip-group-label">✅ Already in your resume</p>
+                      <p className="jd-chip-group-label">Already in your resume</p>
                       <div className="jd-chip-scroll">
                         {jobMatch.matched.map((k) => (
                           <span key={k} className="jd-chip jd-chip-hit">{k}</span>
@@ -958,7 +960,7 @@ const ResumeForm: React.FC = () => {
                   )}
                   {jobMatch.missing.length > 0 && (
                     <div className="jd-chip-group">
-                      <p className="jd-chip-group-label">⚠️ Not found — add if genuinely true</p>
+                      <p className="jd-chip-group-label">Not found — add if genuinely true</p>
                       <div className="jd-chip-scroll">
                         {jobMatch.missing.map((k) => (
                           <span key={k} className="jd-chip jd-chip-miss">{k}</span>
@@ -971,7 +973,7 @@ const ResumeForm: React.FC = () => {
             </Section>
 
             {/* Education */}
-            <Section title="Education" icon="🎓" count={education.length} defaultOpen>
+            <Section title="Education" icon="cap" count={education.length} defaultOpen>
               {education.map((edu, idx) => (
                 <div key={idx} className="dynamic-section contact-section-group">
                   <button
@@ -981,7 +983,7 @@ const ResumeForm: React.FC = () => {
                     aria-label="Remove education entry"
                     title="Remove"
                   >
-                    ✕
+                    <Icon name="x" size={14} />
                   </button>
                   {[
                     { label: 'Degree', field: 'degree', value: edu.degree, required: true, placeholder: 'BS in Computer Science' },
@@ -1006,7 +1008,7 @@ const ResumeForm: React.FC = () => {
             </Section>
 
             {/* Experience */}
-            <Section title="Experience" icon="💼" count={experience.length} defaultOpen>
+            <Section title="Experience" icon="briefcase" count={experience.length} defaultOpen>
               {experience.map((exp, idx) => (
                 <div key={idx} className="dynamic-section contact-section-group">
                   <button
@@ -1016,7 +1018,7 @@ const ResumeForm: React.FC = () => {
                     aria-label="Remove experience entry"
                     title="Remove"
                   >
-                    ✕
+                    <Icon name="x" size={14} />
                   </button>
                   {[
                     { label: 'Position', field: 'position', value: exp.position, required: true, placeholder: 'Software Engineer' },
@@ -1042,7 +1044,7 @@ const ResumeForm: React.FC = () => {
             </Section>
 
             {/* Skills */}
-            <Section title="Skills" icon="🛠️" count={skills.length} defaultOpen>
+            <Section title="Skills" icon="wrench" count={skills.length} defaultOpen>
               {skills.map((skill, idx) => (
                 <div key={idx} className="dynamic-section contact-section-group">
                   <button
@@ -1052,7 +1054,7 @@ const ResumeForm: React.FC = () => {
                     aria-label="Remove skill category"
                     title="Remove"
                   >
-                    ✕
+                    <Icon name="x" size={14} />
                   </button>
                   {[
                     { label: 'Category Name', field: 'name', value: skill.name, placeholder: 'Languages' },
@@ -1074,7 +1076,7 @@ const ResumeForm: React.FC = () => {
             </Section>
 
             {/* Projects */}
-            <Section title="Projects" icon="🚀" count={projects.length} defaultOpen>
+            <Section title="Projects" icon="rocket" count={projects.length} defaultOpen>
               {projects.map((proj, idx) => (
                 <div key={idx} className="dynamic-section contact-section-group">
                   <button
@@ -1084,7 +1086,7 @@ const ResumeForm: React.FC = () => {
                     aria-label="Remove project"
                     title="Remove"
                   >
-                    ✕
+                    <Icon name="x" size={14} />
                   </button>
                   <div className="form-group">
                     <label>Project Name</label>
@@ -1118,7 +1120,7 @@ const ResumeForm: React.FC = () => {
             </Section>
 
             {/* Awards */}
-            <Section title="Awards, Achievements & Certifications" icon="🏆" count={awards.length} defaultOpen>
+            <Section title="Awards, Achievements & Certifications" icon="award" count={awards.length}>
               {awards.map((award, idx) => (
                 <div key={idx} className="dynamic-section contact-section-group">
                   <button
@@ -1128,7 +1130,7 @@ const ResumeForm: React.FC = () => {
                     aria-label="Remove award"
                     title="Remove"
                   >
-                    ✕
+                    <Icon name="x" size={14} />
                   </button>
                   {[
                     { label: 'Award / Achievements / Certificate Name', field: 'name', value: award.name, placeholder: 'Award X' },
@@ -1160,7 +1162,7 @@ const ResumeForm: React.FC = () => {
             </Section>
 
             {/* References */}
-            <Section title="References" icon="🤝" count={references.length} defaultOpen>
+            <Section title="References" icon="users" count={references.length}>
               {references.map((ref, idx) => (
                 <div key={idx} className="dynamic-section contact-section-group">
                   <button
@@ -1170,7 +1172,7 @@ const ResumeForm: React.FC = () => {
                     aria-label="Remove reference"
                     title="Remove"
                   >
-                    ✕
+                    <Icon name="x" size={14} />
                   </button>
                   <div className="form-group">
                     <label>Reference Name</label>
@@ -1196,7 +1198,7 @@ const ResumeForm: React.FC = () => {
             </Section>
 
             {/* Languages */}
-            <Section title="Languages" icon="🌐" count={languages.length} defaultOpen>
+            <Section title="Languages" icon="globe" count={languages.length}>
               {languages.map((lang, idx) => (
                 <div key={idx} className="dynamic-section contact-section-group">
                   <button
@@ -1206,7 +1208,7 @@ const ResumeForm: React.FC = () => {
                     aria-label="Remove language"
                     title="Remove"
                   >
-                    ✕
+                    <Icon name="x" size={14} />
                   </button>
                   <div className="form-group">
                     <label>Language Name</label>
@@ -1232,7 +1234,7 @@ const ResumeForm: React.FC = () => {
             </Section>
 
             {/* Interests */}
-            <Section title="Interests" icon="🎨" defaultOpen>
+            <Section title="Interests" icon="heart">
               <div className="form-group">
                 <label>Interests (comma separated)</label>
                 <input
@@ -1246,10 +1248,10 @@ const ResumeForm: React.FC = () => {
 
             <div className="form-actions">
               <button type="submit" className="btn btn-primary btn-block">
-                ✨ Update Resume Preview
+                <Icon name="sparkle" /> Update Preview
               </button>
               <button type="button" className="btn btn-secondary btn-block" onClick={handleCopyJson}>
-                📋 Copy as JSON
+                <Icon name="copy" /> Copy JSON
               </button>
               {feedback && (
                 <p className={`form-feedback form-feedback-${feedback.type}`} role="status">
@@ -1262,33 +1264,35 @@ const ResumeForm: React.FC = () => {
 
         <div className={`panel panel-preview${mobileView === 'preview' ? ' is-active' : ''}`}>
           <div className="preview-header">
-            <h2>Live Preview</h2>
-            <p className="preview-hint">Pick a layout, then export when it looks right.</p>
-            <p className="section-hint">
-              ✅ ATS Simple, ATS Chronological, Timeline, Minimalist, and Compact are single-column and
-              read cleanly by automated resume screeners. Classic Two-Column and Card-Based look more
-              distinctive but some ATS parsers can jumble multi-column text — use those when you know a
-              human reviews applications first.
-            </p>
+            <div>
+              <h2>Live Preview</h2>
+              <p className="preview-hint">Pick a layout, then export when it looks right.</p>
+            </div>
+            <span
+              className="ats-note"
+              title="Layouts marked with a green dot are single-column and read cleanly by automated resume screeners (ATS). Two-Column and Card-Based look more distinctive, but some parsers jumble multi-column text."
+            >
+              <span className="ats-dot-legend" aria-hidden="true" /> ATS-safe
+            </span>
           </div>
           <div className="container">
             <div className="toolbar">
               <div className="radio-group" onChange={handleLayoutChange}>
                 <label>
                   <input type="radio" name="layout" value="ats-simple" />
-                  ✅ ATS Simple
+                  <span className="ats-dot" /> ATS Simple
                 </label>
                 <label>
                   <input type="radio" name="layout" value="ats-chronological" />
-                  ✅ ATS Chronological
+                  <span className="ats-dot" /> ATS Chronological
                 </label>
                 <label>
                   <input type="radio" name="layout" value="layout1" />
-                  Classic Two-Column
+                  Two-Column
                 </label>
                 <label>
                   <input type="radio" name="layout" value="timeline" />
-                  Timeline Style
+                  Timeline
                 </label>
                 <label>
                   <input type="radio" name="layout" value="minimalist" />
@@ -1296,15 +1300,15 @@ const ResumeForm: React.FC = () => {
                 </label>
                 <label>
                   <input type="radio" name="layout" value="cards" />
-                  Card-Based
+                  Cards
                 </label>
                 <label>
                   <input type="radio" name="layout" value="compact" />
-                  Compact One-Page
+                  Compact
                 </label>
               </div>
               <button type="button" className="btn btn-outline print-btn" onClick={() => { PrintLayout(); }}>
-                ⬇️ Download PDF
+                <Icon name="download" /> PDF
               </button>
             </div>
             <div id="resume" className="resume"></div>
@@ -1316,6 +1320,52 @@ const ResumeForm: React.FC = () => {
 };
 
 // --- Helper Components ---
+const ICON_PATHS: Record<string, React.ReactNode> = {
+  file: <><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h6" /></>,
+  database: <><ellipse cx="12" cy="6" rx="8" ry="3" /><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" /></>,
+  user: <><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" /></>,
+  target: <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1" /></>,
+  cap: <><path d="M2 9l10-5 10 5-10 5z" /><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5" /></>,
+  briefcase: <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18" /></>,
+  wrench: <path d="M14.7 6.3a4 4 0 0 0 5 5L21 12.6 12.6 21a2.1 2.1 0 0 1-3-3L18 9.7M14.7 6.3A4 4 0 0 1 10 1.5l3 3 2.5-.5.5-2.5" />,
+  rocket: <><path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2M12 15l-3-3a22 22 0 0 1 2-4 12 12 0 0 1 11-5c0 3-1 8-5 11a22 22 0 0 1-4 2z" /><circle cx="15" cy="9" r="1" /></>,
+  award: <><circle cx="12" cy="9" r="6" /><path d="M8.5 14L7 22l5-3 5 3-1.5-8" /></>,
+  users: <><circle cx="9" cy="8" r="3.5" /><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14.2c2.4.7 4 2.6 4 5.3" /></>,
+  globe: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.7 3.7 5.7 3.7 9S14.5 18.3 12 21c-2.5-2.7-3.7-5.7-3.7-9S9.5 5.7 12 3z" /></>,
+  heart: <path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z" />,
+  upload: <path d="M12 16V4M7 9l5-5 5 5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />,
+  download: <path d="M12 4v12M7 11l5 5 5-5M4 19h16" />,
+  copy: <><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V6a2 2 0 0 1 2-2h9" /></>,
+  check: <path d="M4 12.5l5 5L20 6.5" />,
+  save: <><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /><path d="M7 3v6h8V3M7 21v-7h10v7" /></>,
+  layers: <path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5" />,
+  search: <><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></>,
+  sparkle: <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z" />,
+  plus: <path d="M12 5v14M5 12h14" />,
+  x: <path d="M6 6l12 12M18 6L6 18" />,
+  edit: <path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16zM13.5 6.5l4 4" />,
+  eye: <><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></>,
+  sun: <><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></>,
+  moon: <path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z" />,
+  chevron: <path d="M6 9l6 6 6-6" />,
+};
+
+const Icon: React.FC<{ name: string; size?: number }> = ({ name, size = 16 }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={2}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    {ICON_PATHS[name]}
+  </svg>
+);
+
 const Section: React.FC<{
   title: string;
   children: React.ReactNode;
@@ -1326,18 +1376,18 @@ const Section: React.FC<{
   <details className="section" open={defaultOpen}>
     <summary className="section-summary">
       <span className="section-summary-title">
-        {icon && <span className="section-icon" aria-hidden="true">{icon}</span>}
+        {icon && <span className="section-icon" aria-hidden="true"><Icon name={icon} size={15} /></span>}
         {title}
         {typeof count === 'number' && <span className="section-count">{count}</span>}
       </span>
-      <span className="section-chevron" aria-hidden="true">⌄</span>
+      <span className="section-chevron" aria-hidden="true"><Icon name="chevron" size={16} /></span>
     </summary>
     <div className="section-body">{children}</div>
   </details>
 );
 
 const AddButton: React.FC<{ onClick: () => void; label: string; }> = ({ onClick, label }) => (
-  <button type="button" className="btn btn-add" onClick={onClick}>➕ {label}</button>
+  <button type="button" className="btn btn-add" onClick={onClick}><Icon name="plus" /> {label}</button>
 );
 
 export default ResumeForm;

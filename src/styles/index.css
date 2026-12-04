@@ -8,80 +8,82 @@
 }
 
 :root {
-  /* Palette */
-  --color-bg: #eef1f8;
-  --color-bg-alt: #e4e9f5;
-  --color-surface: #ffffff;
-  --color-surface-alt: #f6f7fb;
-  --color-border: #e1e4ec;
-  --color-border-strong: #c7ccdb;
-  --color-text: #1c2033;
-  --color-text-muted: #656c85;
-  --color-text-faint: #9095a8;
+  /* Warm paper + ink, one deep-green accent */
+  --color-bg: #efece5;
+  --color-bg-alt: #e6e2d9;
+  --color-surface: #fbfaf6;
+  --color-surface-alt: #f4f1ea;
+  --color-border: #ddd8cc;
+  --color-border-strong: #c6c0b1;
+  --color-text: #1f1d19;
+  --color-text-muted: #5b574d;
+  --color-text-faint: #8a8577;
 
-  --color-primary: #4f46e5;
-  --color-primary-dark: #4338ca;
-  --color-primary-light: #eef0fe;
-  --color-primary-contrast: #ffffff;
+  --color-primary: #1f5a45;
+  --color-primary-dark: #17463a;
+  --color-primary-light: #e3ede7;
+  --color-primary-contrast: #fbfaf6;
+  --gradient-primary: #1f5a45;
 
-  --color-accent: #0d9488;
-  --color-accent-light: #e6f7f5;
+  --color-accent: #1f5a45;
+  --color-accent-light: #e3ede7;
 
-  --color-success: #15803d;
-  --color-success-bg: #e7f7ec;
-  --color-info: #1d4ed8;
-  --color-info-bg: #eaf1ff;
-  --color-danger: #dc2626;
-  --color-danger-dark: #b91c1c;
-  --color-danger-light: #fdecec;
+  --color-success: #1f6b3a;
+  --color-success-bg: #e4efe5;
+  --color-info: #2a4f7a;
+  --color-info-bg: #e5ecf4;
+  --color-danger: #b3321f;
+  --color-danger-dark: #8f2616;
+  --color-danger-light: #f6e4df;
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
-  --radius-pill: 999px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-pill: 4px;
 
-  --shadow-sm: 0 1px 2px rgba(20, 24, 45, 0.06);
-  --shadow-md: 0 8px 24px rgba(20, 24, 45, 0.08);
-  --shadow-lg: 0 16px 40px rgba(20, 24, 45, 0.12);
+  --shadow-sm: none;
+  --shadow-md: 0 1px 0 rgba(31, 29, 25, 0.04);
+  --shadow-lg: 0 -1px 0 var(--color-border);
+  --ring: 0 0 0 2px rgba(31, 90, 69, 0.25);
 
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --header-h: 56px;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
 
   color-scheme: light;
 }
 
-/* Dark palette — applied via the theme toggle (data-theme on <html>).
-   The resume preview itself (Resume.css) stays paper-white regardless,
-   since that's what gets printed/exported; only the app chrome themes. */
 :root[data-theme="dark"] {
-  --color-bg: #12141f;
-  --color-bg-alt: #171a29;
-  --color-surface: #1b1e2d;
-  --color-surface-alt: #232739;
-  --color-border: #2d3145;
-  --color-border-strong: #3d425c;
-  --color-text: #e7e9f5;
-  --color-text-muted: #a7acc4;
-  --color-text-faint: #7d81a0;
+  --color-bg: #151412;
+  --color-bg-alt: #0f0e0d;
+  --color-surface: #1d1b18;
+  --color-surface-alt: #24211d;
+  --color-border: #34302a;
+  --color-border-strong: #4a453c;
+  --color-text: #ece8de;
+  --color-text-muted: #aca696;
+  --color-text-faint: #7d7768;
 
-  --color-primary: #818cf8;
-  --color-primary-dark: #6366f1;
-  --color-primary-light: #262a45;
-  --color-primary-contrast: #0f1020;
+  --color-primary: #7fc4a3;
+  --color-primary-dark: #9ad3b7;
+  --color-primary-light: #22302a;
+  --color-primary-contrast: #11231b;
+  --gradient-primary: #7fc4a3;
 
-  --color-accent: #2dd4bf;
-  --color-accent-light: #123330;
+  --color-accent: #7fc4a3;
+  --color-accent-light: #22302a;
 
-  --color-success: #4ade80;
-  --color-success-bg: #123322;
-  --color-info: #60a5fa;
-  --color-info-bg: #10233f;
-  --color-danger: #f87171;
-  --color-danger-dark: #fca5a5;
-  --color-danger-light: #3a1a20;
+  --color-success: #7fcf95;
+  --color-success-bg: #1d2e22;
+  --color-info: #8db4e2;
+  --color-info-bg: #1b2736;
+  --color-danger: #ee8b78;
+  --color-danger-dark: #f4a999;
+  --color-danger-light: #3a2420;
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 1px 0 rgba(0, 0, 0, 0.3);
+  --ring: 0 0 0 2px rgba(127, 196, 163, 0.35);
 
   color-scheme: dark;
 }
@@ -93,20 +95,13 @@ body {
 
 body {
   font-family: var(--font-sans);
-  background:
-    radial-gradient(1100px 500px at 8% -10%, #e5e9fb 0%, transparent 60%),
-    radial-gradient(900px 500px at 100% 0%, #e3f3f1 0%, transparent 55%),
-    var(--color-bg);
+  font-size: 15px;
+  line-height: 1.45;
+  background: var(--color-bg);
   color: var(--color-text);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
   transition: background-color 0.2s, color 0.2s;
-}
-
-:root[data-theme="dark"] body {
-  background:
-    radial-gradient(1100px 500px at 8% -10%, #1c2036 0%, transparent 60%),
-    radial-gradient(900px 500px at 100% 0%, #142c2c 0%, transparent 55%),
-    var(--color-bg);
 }
 
 #root {
@@ -115,4 +110,20 @@ body {
 
 a {
   color: var(--color-primary);
+}
+
+::selection {
+  background: var(--color-primary-light);
+  color: var(--color-text);
+}
+
+/* Slim, unobtrusive scrollbars for the independently scrolling panes */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
